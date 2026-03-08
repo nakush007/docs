@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global War Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-gradient"></div>
+    <header class="topbar glass">
+      <h1>Global War Pulse</h1>
+      <div class="top-actions">
+        <button id="themeToggle" aria-label="Toggle theme">🌙 Dark</button>
+        <button id="notifyBtn">Enable Alerts</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel glass auth-panel">
+        <h2>Sign In</h2>
+        <form id="signinForm">
+          <label>Email ID
+            <input type="email" id="email" placeholder="analyst@example.com" required />
+          </label>
+          <button type="submit">Sign In</button>
+        </form>
+        <p id="signinStatus" class="small"></p>
+      </section>
+
+      <section class="panel glass map-panel">
+        <div class="map-head">
+          <h2>Conflict Map (Satellite Terrain)</h2>
+          <span id="refreshMeta">Auto-refresh every 60 seconds</span>
+        </div>
+        <div id="map"></div>
+        <div class="legend">
+          <span><i class="dot critical"></i> Critical Zone</span>
+          <span><i class="dot medium"></i> Medium Zone</span>
+          <span><i class="dot low"></i> Low Zone</span>
+        </div>
+      </section>
+
+      <section class="panel glass search-panel">
+        <h2>Conflict Search</h2>
+        <div class="search-wrap">
+          <input id="searchInput" type="text" placeholder="Search conflict, country, city..." autocomplete="off" />
+          <ul id="suggestions"></ul>
+        </div>
+      </section>
+
+      <section class="panel glass news-panel">
+        <h2>Latest War News (Linked Sources)</h2>
+        <div id="newsGrid" class="news-grid"></div>
+      </section>
+
+      <section class="panel glass assets-panel">
+        <h2>Military Assets & Comparison</h2>
+        <div class="compare-controls">
+          <select id="countryA"></select>
+          <select id="countryB"></select>
+          <button id="compareBtn">Compare</button>
+        </div>
+        <div class="table-wrap">
+          <table id="assetTable">
+            <thead>
+              <tr>
+                <th>Country</th>
+                <th>Personnel</th>
+                <th>Tanks</th>
+                <th>Aircraft</th>
+                <th>Naval Assets</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <canvas id="comparisonChart" height="120"></canvas>
+      </section>
+    </main>
+
+    <footer class="glass">
+      <p>
+        Data shown here is a demo aggregation for UI prototyping and educational use. Always verify events with original linked publishers.
+      </p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
